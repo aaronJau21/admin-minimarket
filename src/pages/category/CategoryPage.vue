@@ -9,13 +9,25 @@
       :columns="columns"
       row-key="id"
       :loading="loading"
-    />
+    >
+      <template v-slot:body-cell-is_active="props">
+        <q-td :props="props" class="text-center">
+          <q-toggle
+            v-model="props.row.is_active"
+            @update:model-value="updateStatus(props.row.id)"
+            color="primary"
+            :disable="loading"
+          />
+        </q-td>
+      </template>
+    </q-table>
 
     <DialogComponent @category-created="getCategories" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { useQuasar } from 'quasar';
 import DialogComponent from 'src/components/category/dialog/DialogComponent.vue';
 import type { ICategory } from 'src/interfaces';
 import { CategoryService } from 'src/services/category/category.service';
@@ -25,34 +37,28 @@ import { ref, onMounted } from 'vue';
 const categories = ref<ICategory[]>([]);
 const loading = ref(false);
 const dialogCreateStore = useDialogCreateStore();
+const $q = useQuasar();
 
 const columns = [
   {
     name: 'id',
     label: 'ID',
     required: true,
-    align: 'left' as const,
+    align: 'center' as const,
     field: 'id',
   },
   {
     name: 'name',
     label: 'Nombre',
-    align: 'left' as const,
+    align: 'center' as const,
     field: 'name',
     sortable: true,
   },
   {
     name: 'is_active',
     label: 'Estado',
-    align: 'left' as const,
-    field: 'is_active',
-  },
-  {
-    name: 'actions',
-    label: 'Acciones',
     align: 'center' as const,
-    field: 'actions',
-    sortable: false,
+    field: 'is_active',
   },
 ];
 
@@ -67,6 +73,15 @@ async function getCategories() {
   } finally {
     loading.value = false;
   }
+}
+
+async function updateStatus(categoryId: number) {
+  await CategoryService.updateStatus(categoryId);
+  $q.notify({
+    type: 'positive',
+    message: 'Estado actualizado correctamente',
+    position: 'top',
+  });
 }
 
 onMounted(async () => {

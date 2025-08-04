@@ -26,3 +26,8 @@ Accept: application/json
     "name":"Papeleria",
     "is_active":true
 }
+
+### Update Status
+PATCH {{api_url}}/category/changeStatus/1
+Content-Type: application/json
+Accept: application/json

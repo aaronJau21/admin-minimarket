@@ -14,4 +14,9 @@ export class CategoryService {
     });
     return data;
   }
+
+  static async updateStatus(id: number) {
+    const { data } = await api.patch(`/category/changeStatus/${id}`);
+    return data;
+  }
 }
