@@ -1,0 +1,28 @@
+@api_url = http://127.0.0.1:8000/api
+
+### Auth
+### Login
+POST  {{api_url}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "username":"aaron",
+    "password":"password"
+}
+
+### Category
+### List
+GET {{api_url}}/category
+Content-Type: application/json
+Accept: application/json
+
+### Create
+POST {{api_url}}/category
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name":"Papeleria",
+    "is_active":true
+}
